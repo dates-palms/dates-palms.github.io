@@ -722,7 +722,7 @@
                 updateSkinWorkflowStep(1, 'done');
                 showDataSourceNote(metadata);
 
-                await delay(10000);
+                await delay(2000);
 
                 navigateTo('results');
                 if (!options.suppressToast) showToast('Prediction generated successfully.', 'success');
