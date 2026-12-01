@@ -694,15 +694,6 @@ body {
     padding: 24px 0 22px;
 }
 
-.home-logo {
-    display: block;
-    width: 92px;
-    height: 92px;
-    margin: 0 auto 4px;
-    border-radius: 50%;
-    box-shadow: 0 6px 28px rgba(45,106,79,0.16);
-}
-
 .home-logo-row {
     display: flex;
     align-items: center;
@@ -712,13 +703,10 @@ body {
     margin-bottom: 4px;
 }
 
-.home-logo-row .home-logo {
-    margin: 0;
-}
-
-.home-logo-side {
+/* All three home logos share one height so they read as equal size */
+.home-logo-row img {
     display: block;
-    height: 72px;
+    height: 92px;
     width: auto;
     max-width: 140px;
     object-fit: contain;
