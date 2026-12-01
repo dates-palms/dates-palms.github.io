@@ -428,6 +428,32 @@
 
     function resetSkinWorkflowSteps() {
         [0, 1, 2].forEach(stepIndex => updateSkinWorkflowStep(stepIndex, ''));
+        showDataSourceNote(null);
+    }
+
+    // Note under "Loading meteorological data": where the weather data came from.
+    function showDataSourceNote(metadata) {
+        const note = $('#workflow-data-source-note');
+        if (!note) return;
+        if (!metadata || !metadata.weatherSource) {
+            note.hidden = true;
+            note.textContent = '';
+            return;
+        }
+
+        let savedOn = '';
+        if (metadata.weatherFetchedOn) {
+            const [y, m, d] = String(metadata.weatherFetchedOn).split('-');
+            if (y && m && d) savedOn = ` (saved on ${d}/${m}/${y})`;
+        }
+
+        const text = metadata.weatherSource === 'firestore'
+            ? `Meteorological data loaded from our database${savedOn}. No new download from the IMS was needed.`
+            : 'Meteorological data downloaded from the IMS and saved to our database for faster future predictions.';
+
+        note.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">database</span><span></span>`;
+        note.lastElementChild.textContent = text;
+        note.hidden = false;
     }
 
     async function startSkinPredictionWorkflow() {
@@ -692,6 +718,9 @@
                 state.weatherFeatures = features;
                 displayWeatherFeatures(features);
                 state.lastPrediction = { distribution, fruitWeightDistribution, features, metadata, diagnostics };
+
+                updateSkinWorkflowStep(1, 'done');
+                showDataSourceNote(metadata);
 
                 await delay(10000);
 
