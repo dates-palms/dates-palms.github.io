@@ -97,6 +97,13 @@
         ui.guide.hidden = !settings.guide;
     }
 
+    // Partner logos shown on the button and in the drawer header (same order as the home page).
+    const LOGOS_HTML = [
+        ['assets/המכון להנדסה.png', 'eng'],
+        ['assets/volcani_logo.png', 'volcani'],
+        ['assets/Logo HAFEL v20230611_0942.png', 'hafel'],
+    ].map(([src, key]) => `<img class="a11y-logo-${key}" src="${encodeURI(src)}" alt="">`).join('');
+
     function build() {
         const wrap = document.createElement('div');
         wrap.className = 'a11y-root';
@@ -104,11 +111,13 @@
             <button type="button" class="a11y-fab" aria-label="Accessibility options"
                 aria-expanded="false" aria-controls="a11y-drawer" title="Accessibility">
                 <span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span>
+                <span class="a11y-logos a11y-fab-logos" aria-hidden="true">${LOGOS_HTML}</span>
             </button>
             <div id="a11y-drawer" class="a11y-drawer" role="dialog" aria-modal="false" aria-labelledby="a11y-title">
                 <div class="a11y-drawer-head">
                     <span class="material-symbols-outlined a11y-drawer-icon" aria-hidden="true">accessibility_new</span>
                     <h2 id="a11y-title">Accessibility</h2>
+                    <span class="a11y-logos a11y-head-logos" aria-hidden="true">${LOGOS_HTML}</span>
                     <button type="button" class="a11y-close" aria-label="Close accessibility options">
                         <span class="material-symbols-outlined" aria-hidden="true">close</span>
                     </button>

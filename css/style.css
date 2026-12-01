@@ -283,6 +283,48 @@ body {
     box-shadow: 0 0 0 3px rgba(45,106,79,0.15);
 }
 
+/* About Us: emphasized with a dark outline */
+#btn-about-us {
+    border: 2px solid #1a1a1a;
+    background: #fff;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+#btn-about-us:hover {
+    background: #1a1a1a;
+    color: #fff;
+    border-color: #1a1a1a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+}
+
+/* Report bug: small, low-key text link */
+.subtle-link-btn {
+    border: none;
+    background: none;
+    color: var(--text-light);
+    padding: 4px 6px;
+    margin-left: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    cursor: pointer;
+    white-space: nowrap;
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.subtle-link-btn .btn-icon { font-size: 14px; }
+
+.subtle-link-btn:hover,
+.subtle-link-btn:focus-visible {
+    color: var(--text-secondary);
+    opacity: 1;
+    text-decoration: underline;
+}
+
 .topbar-title {
     font-family: var(--font-head);
     font-size: 17px;
@@ -2292,6 +2334,33 @@ body {
 .a11y-fab .material-symbols-outlined { font-size: 32px; }
 .a11y-fab.is-active { box-shadow: 0 0 0 3px var(--accent), 0 6px 18px rgba(28, 28, 23, 0.28); }
 
+/* Partner logos strip (Engineering Institute, Volcani, HAFEL) — brands the widget as ours */
+.a11y-logos {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+.a11y-logos img { display: block; height: 16px; width: auto; object-fit: contain; }
+.a11y-logos .a11y-logo-hafel { height: 15px; }
+
+.a11y-fab-logos {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 6px;
+    border: 1.5px solid var(--primary-dark);
+    box-shadow: 0 2px 6px rgba(28, 28, 23, 0.25);
+    pointer-events: none;
+}
+
+.a11y-head-logos { padding: 4px 8px; gap: 6px; }
+.a11y-head-logos img { height: 22px; }
+.a11y-head-logos .a11y-logo-hafel { height: 20px; }
+
 .a11y-root button:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
@@ -2551,5 +2620,6 @@ html.a11y-focus *:focus {
 
 @media (max-width: 720px) {
     .a11y-fab { left: 8px; width: 46px; height: 46px; }
+    .a11y-fab-logos { left: -4px; transform: none; }
     .a11y-drawer { width: 100vw; }
 }
