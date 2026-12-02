@@ -7,7 +7,7 @@
     const MODEL_CONFIGS = {
         yield: {
             key: 'yield',
-            title: 'Yield per Tree',
+            title: 'Tree Yield',
             description: 'Predict tree yield in kilograms without climate data.',
             modelUrl: 'model/rf_model_Model1_DropRows_Thinning_(1A)%20No%20Climate.js',
             lateModelUrl: 'model/fixed_xgboost_late_count_Model1_DropRows_Coverage_1B_NoClimate.js',
